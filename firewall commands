@@ -1,0 +1,2 @@
+firewall DHCP lease release on a perticular subnet
+execute dhcp lease-clear 10.11.252.10-10.11.252.200
