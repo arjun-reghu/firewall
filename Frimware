@@ -1,0 +1,160 @@
+Installing frimware on a fortinet 40F box.
+
+connect console cable to box and usb to laptop
+open putty and configure for connection.
+use device manager to find out which COM port used. device manager -> Ports(COM & LTP) Find something like USB Serial Port (COM4)
+set connection type as Serial
+speed 9600
+then open
+
+Reboot the firewall then press any (space bar) key to interupt normal boot so it will open the configuration menu.
+it will display options like
+[C]: Configure TFTP parameters. 
+[R]: Review TFTP parameters.
+[T]: Initiate TFTP firmware transfer. 
+[F]: Format boot device. 
+[I]: System information. 
+[B]: Boot with backup firmware and set as default. 
+[Q]: Quit menu and continue to boot. 
+[H]: Display this list of options.
+
+since it doesnot have any password reset option so that use 
+[F]: Format boot device
+it will reset. sometimes it may delete
+if it delete frimware then
+=============================================
+Install firmware via TFTP from bootloader
+=============================================
+configure laptop Ethernet port
+IP Address: 192.168.1.10
+Subnet:     255.255.255.0
+Gateway:    (leave blank)
+
+Download frimware from support.fortinet.com
+Download TFTP server from the git 
+https://github.com/PJO2/tftpd64/releases/
+file name will be like tftpd64_portable_v***.zip
+
+unzip and open tftpd64.exe
+
+select current directory
+server interface as Ethernet port with ip 192.168.1.10
+
+go to putty restart device and enter configuration menu.
+[C]: Configure TFTP parameters. 
+[R]: Review TFTP parameters.
+[T]: Initiate TFTP firmware transfer. 
+[F]: Format boot device. 
+[I]: System information. 
+[B]: Boot with backup firmware and set as default. 
+[Q]: Quit menu and continue to boot. 
+[H]: Display this list of options.
+
+use [C] for configure TFTP parameters.
+option will be view as
+
+[P]: Set firmware download port. 
+[D]: Set DHCP mode. 
+[I]: Set local IP address. 
+[S]: Set local subnet mask. 
+[G]: Set local gateway. 
+[V]: Set local VLAN ID. 
+[T]: Set remote TFTP server IP address. 
+[F]: Set firmware file name. 
+[E]: Reset TFTP parameters to factory defaults. 
+[R]: Review TFTP parameters. 
+[N]: Diagnose networking(ping). 
+[Q]: Quit this menu. 
+[H]: Display this list of options.
+
+set firmware download port. as port 1
+Set local IP address. as 192.168.1.99
+set Local subnet mask as 255.255.255.0
+set Local gateway as 192.168.1.20
+set TFTP server IP address as 192.168.1.20
+set Firmware file name as forti.out
+
+review using [H]: Display this list of options.
+it will display like
+
+Image download port: WAN 
+DHCP status: Disabled 
+Local VLAN ID: <NULL> 
+Local IP address: 192.168.1.99 
+Local subnet mask: 255.255.255.0 
+Local gateway: 192.168.1.20 
+TFTP server IP address: 192.168.1.20 
+Firmware file name: forti.out
+
+press [Q]: Quit this menu. 
+then we are at 
+
+[C]: Configure TFTP parameters. 
+[R]: Review TFTP parameters.
+[T]: Initiate TFTP firmware transfer. 
+[F]: Format boot device. 
+[I]: System information. 
+[B]: Boot with backup firmware and set as default. 
+[Q]: Quit menu and continue to boot. 
+[H]: Display this list of options.
+
+press
+[T]: Initiate TFTP firmware transfer. 
+file will be transfered from PC to Firewall. messages displaied be like 
+=========================================================================================================================
+Please connect TFTP server to Ethernet port 'port 1'.
+
+MAC: ac:71:2e:e4:b6:f4
+
+Connect to tftp server 192.168.1.20 ...
+
+
+#####################################################################################################################################################
+Image Received.
+Checking image... OK
+This firmware image is certified!
+Save as Default firmware/Backup firmware/Run image without saving:[D/B/R]?d
+
+Programming the boot device now.The system must re-layout the boot device to install this firmware.
+The default and backup firmware will be lost.
+Continue:[Y/N]?
+.. OK
+Verifying... OK
+.done
+
+
+Booting OS...
+Initializing firewall...
+
+System is starting...
+Resizing shared data partition...
+
+FortiGate-40F (18:55-07.27.2021)
+Ver:05000021
+Serial number: FGT40FTK2209BV7G
+CPU: 1200MHz
+Total RAM: 2 GB
+Initializing boot device...
+Initializing MAC... NP6XLITE#0
+Please wait for OS to boot, or press any key to display configuration menu......
+
+Booting OS...
+Initializing firewall...
+
+System is starting...
+Formatting shared data partition ... done!
+Starting system maintenance...
+Scanning /dev/mmcblk0p1... (100%)
+Scanning /dev/mmcblk0p3... (100%)
+
+====================================================================================================================================
+
+
+
+
+
+
+
+
+
+
